@@ -72,21 +72,24 @@ struct aoc26: ParsableCommand {
 
             var part = 0
 
-            type.solve(input: data) { result in
-                part += 1
+            do {
+                try type.solve(input: data) { result in
+                    part += 1
 
-                switch result {
-                case .int(let value):
-                    print("Part \(part): \(ANSI_GREEN)\(value)\(ANSI_RESET)")
-                case .str(let value):
-                    print("Part \(part): \(ANSI_GREEN)\(value)\(ANSI_RESET)")
-                case .fail(let message):
-                    print("Part \(part): \(ANSI_RED)Error: \(message)\(ANSI_RESET)")
+                    switch result {
+                    case .int(let value):
+                        print("Part \(part): \(ANSI_GREEN)\(value)\(ANSI_RESET)")
+                    case .str(let value):
+                        print("Part \(part): \(ANSI_GREEN)\(value)\(ANSI_RESET)")
+                    }
                 }
+            } catch {
+                print("Part \(part + 1): \(ANSI_RED)Error: \(error)\(ANSI_RESET)")
+                throw ExitCode.failure
             }
 
             if part == 0 {
-                print("\(ANSI_RED)Solver produced no answers\(ANSI_RESET)")
+                print("\(ANSI_RED)Solver emitted no results\(ANSI_RESET)")
             }
         }
     }

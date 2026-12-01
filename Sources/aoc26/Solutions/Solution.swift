@@ -3,7 +3,10 @@ import Foundation
 enum SolutionResult: Equatable {
     case int(Int)
     case str(String)
-    case fail(String)
+}
+
+struct SolutionError: Error, CustomStringConvertible {
+    let description: String
 }
 
 protocol AocSolution {
@@ -11,13 +14,13 @@ protocol AocSolution {
 
     /// Solves a problem given input data
     /// Emits solution parts via the `emit` closure
-    static func solve(input: Data, emit: (SolutionResult) -> Void)
+    static func solve(input: Data, emit: (SolutionResult) -> Void) throws
 }
 
 extension AocSolution {
-    static func solveAll(input: Data) -> [SolutionResult] {
+    static func solveAll(input: Data) throws -> [SolutionResult] {
         var results: [SolutionResult] = []
-        solve(input: input) { results.append($0) }
+        try solve(input: input) { results.append($0) }
         return results
     }
 }

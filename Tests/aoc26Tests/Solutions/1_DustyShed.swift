@@ -28,7 +28,7 @@ import Foundation
         """
 
     let data = tdata.data(using: .utf8)!
-    let results = Day1Solution.solveAll(input: data)
+    let results = try Day1Solution.solveAll(input: data)
 
     #expect(results == [.int(186276), .int(193050)])
 }
