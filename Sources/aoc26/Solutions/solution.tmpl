@@ -1,0 +1,17 @@
+import Foundation
+
+struct DayNSolution: AocSolution {
+    static let name = "name"
+
+    static func solve(input: Data, emit: (SolutionResult) -> Void) {
+        guard let string = String(data: input, encoding: .utf8) else {
+            return emit(.fail("input is not valid UTF-8"))
+        }
+
+        // Part 1
+        emit(.int(0))
+
+        // Part 2
+        emit(.int(0))
+    }
+}
