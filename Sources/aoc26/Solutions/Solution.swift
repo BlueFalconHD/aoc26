@@ -9,7 +9,7 @@ struct SolutionError: Error, CustomStringConvertible {
     let description: String
 }
 
-protocol AocSolution {
+protocol AocSolution: Sendable {
     static var name: String { get }
 
     /// Solves a problem given input data
