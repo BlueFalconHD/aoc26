@@ -24,6 +24,7 @@ struct aoc26: ParsableCommand {
         )
 
         func run() throws {
+            print("Day\tName")
             for solver in Solutions.all.sorted(by: { $0.day < $1.day }) {
                 print("\(solver.day)\t\(solver.name)")
             }
