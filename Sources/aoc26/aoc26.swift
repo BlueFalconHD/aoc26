@@ -47,22 +47,14 @@ struct aoc26: ParsableCommand {
                 throw ValidationError("No solver matching '\(solver)'")
             }
 
-            let data = try Data(
-                contentsOf: URL(fileURLWithPath: input)
-            )
+            let text = try String(contentsOf: URL(filePath: input), encoding: .utf8)
 
             var part = 0
 
             do {
-                try type.solve(input: data) { result in
+                try type.solve(input: text) { result in
                     part += 1
-
-                    switch result {
-                    case .int(let value):
-                        print("Part \(part): \(ANSI_GREEN)\(value)\(ANSI_RESET)")
-                    case .str(let value):
-                        print("Part \(part): \(ANSI_GREEN)\(value)\(ANSI_RESET)")
-                    }
+                    print("Part \(part): \(ANSI_GREEN)\(result)\(ANSI_RESET)")
                 }
             } catch {
                 print("Part \(part + 1): \(ANSI_RED)Error: \(error)\(ANSI_RESET)")

@@ -1,5 +1,4 @@
 import Testing
-import Foundation
 @testable import aoc26
 
 @Test func test_day1() async throws {
@@ -27,8 +26,7 @@ import Foundation
         76
         """
 
-    let data = tdata.data(using: .utf8)!
-    let results = try Day1Solution.solveAll(input: data)
+    let results = try Day1Solution.solveAll(input: tdata)
 
-    #expect(results == [.int(186276), .int(193050)])
+    #expect(results == [186276, 193050])
 }

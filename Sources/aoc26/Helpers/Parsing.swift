@@ -1,9 +1,5 @@
 import Foundation
 
-struct ParseError: Error, CustomStringConvertible {
-    let description: String
-}
-
 extension StringProtocol {
     var lines: [SubSequence] {
         split(whereSeparator: \.isNewline)
@@ -17,7 +13,7 @@ extension StringProtocol {
     func intLines() throws -> [Int] {
         try lines.enumerated().map { i, line in
             guard let n = Int(line.trimmingCharacters(in: .whitespaces)) else {
-                throw ParseError(
+                throw AocError(
                     description: "line \(i + 1): not an integer: \(String(line).debugDescription)")
             }
             return n
