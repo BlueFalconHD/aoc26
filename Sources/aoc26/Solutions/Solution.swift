@@ -10,6 +10,7 @@ struct SolutionError: Error, CustomStringConvertible {
 }
 
 protocol AocSolution: Sendable {
+    static var day: Int { get }
     static var name: String { get }
 
     /// Solves a problem given input data
@@ -22,5 +23,19 @@ extension AocSolution {
         var results: [SolutionResult] = []
         try solve(input: input) { results.append($0) }
         return results
+    }
+}
+
+enum Solutions {
+    static let all: [any AocSolution.Type] = [
+        Day1Solution.self
+    ]
+
+    static func find(_ query: String) -> (any AocSolution.Type)? {
+        if let day = Int(query) {
+            all.first { $0.day == day }
+        } else {
+            all.first { $0.name == query }
+        }
     }
 }

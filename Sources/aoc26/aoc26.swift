@@ -18,18 +18,14 @@ struct aoc26: ParsableCommand {
         subcommands: [List.self, Solve.self]
     )
 
-    static let solvers: [any AocSolution.Type] = [
-        Day1Solution.self
-    ]
-
     struct List: ParsableCommand {
         static let configuration = CommandConfiguration(
             abstract: "List available solvers"
         )
 
         func run() throws {
-            for solver in aoc26.solvers {
-                print(solver.name)
+            for solver in Solutions.all.sorted(by: { $0.day < $1.day }) {
+                print("\(solver.day)\t\(solver.name)")
             }
         }
     }
@@ -39,31 +35,15 @@ struct aoc26: ParsableCommand {
             abstract: "Run a solver"
         )
 
-        @Argument(help: "Name of the solver")
+        @Argument(help: "Day number or solver name (see `list`)")
         var solver: String
 
         @Argument(help: "Path to the input file")
         var input: String
 
         func run() throws {
-            let type: any AocSolution.Type
-
-            if let index = Int(solver) {
-                guard aoc26.solvers.indices.contains(index - 1) else {
-                    throw ValidationError("Invalid solver index: \(index)")
-                }
-
-                type = aoc26.solvers[index - 1]
-            } else {
-                guard
-                    let match = aoc26.solvers.first(where: {
-                        $0.name == solver
-                    })
-                else {
-                    throw ValidationError("Unknown solver: \(solver)")
-                }
-
-                type = match
+            guard let type = Solutions.find(solver) else {
+                throw ValidationError("No solver matching '\(solver)'")
             }
 
             let data = try Data(

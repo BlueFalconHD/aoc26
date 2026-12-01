@@ -1,6 +1,7 @@
 import Foundation
 
 struct Day1Solution: AocSolution {
+    static let day = 1
     static let name = "dusty_shed"
 
     static func solve(input: Data, emit: (SolutionResult) -> Void) throws {
