@@ -48,11 +48,12 @@ struct aoc26: ParsableCommand {
             }
 
             let text = try String(contentsOf: URL(filePath: input), encoding: .utf8)
+            let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
 
             var part = 0
 
             do {
-                try type.solve(input: text) { result in
+                try type.solve(input: trimmed) { result in
                     part += 1
                     print("Part \(part): \(ANSI_GREEN)\(result)\(ANSI_RESET)")
                 }
