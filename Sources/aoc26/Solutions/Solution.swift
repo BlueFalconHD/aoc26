@@ -39,7 +39,8 @@ extension AocSolution {
 enum Solutions {
     static let all: [any AocSolution.Type] = [
         Day1Solution.self,
-        Day2Solution.self
+        Day2Solution.self,
+        Day3Solution.self
     ]
 
     static func find(_ query: String) -> (any AocSolution.Type)? {
