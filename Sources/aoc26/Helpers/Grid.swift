@@ -381,3 +381,12 @@ extension Grid {
     }
 }
 
+extension Point {
+    func midpoint(to other: Point) -> Point {
+        Point(x: (x + other.x) / 2, y: (y + other.y) / 2)
+    }
+
+    static func - (a: Point, b: Point) -> Point {
+        Point(x: a.x - b.x, y: a.y - b.y)
+    }
+}
