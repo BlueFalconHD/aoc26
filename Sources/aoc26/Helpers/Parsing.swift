@@ -21,6 +21,8 @@ extension StringProtocol {
             return n
         }
     }
+
+    var noWSNL: String { self.trimmingCharacters(in: .whitespacesAndNewlines) }
 }
 
 extension Sequence where Element: Hashable {

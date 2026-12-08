@@ -98,8 +98,17 @@ extension Grid where T: GridCell {
 }
 
 /// A single point within a 2D grid, represented by its x and y coordinates.
-struct Point: Hashable {
+struct Point: Hashable, CustomStringConvertible {
     var x: Int, y: Int
+
+    init(x: Int, y: Int) {
+        self.x = x
+        self.y = y
+    }
+
+    init(_ x: Int, _ y: Int) {
+        self.init(x: x, y: y)
+    }
 
     static func + (a: Point, b: Point) -> Point {
         Point(x: a.x + b.x, y: a.y + b.y)
@@ -107,6 +116,10 @@ struct Point: Hashable {
 
     func manhattan(to other: Point) -> Int {
         abs(x - other.x) + abs(y - other.y)
+    }
+
+    var description: String {
+        "\(x),\(y)"
     }
 }
 
@@ -324,3 +337,47 @@ extension Grid {
         return newGrid
     }
 }
+
+extension Grid {
+    var center: Point { Point(x: width / 2, y: height / 2) }
+}
+
+extension Grid {
+    func orientations(reflection: Bool = false) -> [Grid<T>] {
+        var result: [Grid<T>] = []
+
+        var current = self
+        for _ in 0..<4 {
+            result.append(current)
+            current = current.rotatedClockwise()
+        }
+
+        if reflection {
+            current = transposed()
+            for _ in 0..<4 {
+                result.append(current)
+                current = current.rotatedClockwise()
+            }
+        }
+
+        return result
+    }
+
+    func translated(_ offset: Point, fill: T) -> Grid<T> {
+        var newGrid = Grid<T>(
+            width: width,
+            height: height,
+            defaultValue: fill
+        )
+    
+        for p in points {
+            let destination = p + offset
+            if newGrid.contains(destination) {
+                newGrid[destination] = self[p]
+            }
+        }
+    
+        return newGrid
+    }
+}
+
