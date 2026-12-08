@@ -1,0 +1,16 @@
+import Testing
+@testable import aoc26
+
+@Test(arguments: [
+    ("rgbrgbrgbr", 3),
+    ("?rv", 2),
+    ("o??v???y", 5),
+    ("??bg?v??", 4),
+    ("??b?????", 1),
+    ("???", 1),
+    ("rgbrgbrgbr\n?rv\no??v???y\n??bg?v??\n??b?????\n???", 16),
+])
+func test_day4_part1(input: String, expected: Int) throws {
+    let result = try Day4Solution.solveAll(input: input)
+    #expect(result[0] == .int(expected))
+}
