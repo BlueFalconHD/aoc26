@@ -44,7 +44,8 @@ enum Solutions {
         Day4Solution.self,
         Day5Solution.self,
         Day6Solution.self,
-        Day7Solution.self
+        Day7Solution.self,
+        Day8Solution.self
     ]
 
     static func find(_ query: String) -> (any AocSolution.Type)? {
